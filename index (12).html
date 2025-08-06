@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maa Meals - Ashmit Kumar Jena</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      background-image: linear-gradient(to right, #0d0d0d, #1a1a1a);
+    }
+
+    h2 {
+      color: #ff4c4c;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .info {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background-color: #111;
+      box-shadow: 0 2px 10px rgba(255, 0, 0, 0.2);
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #2c0000;
+      color: #fff;
+    }
+
+    .complete {
+      background-color: #194d33 !important;
+    }
+
+    .incomplete {
+      background-color: #4d1a1a !important;
+    }
+
+    .statusCell {
+      font-weight: bold;
+    }
+
+    input[type="checkbox"] {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+<h2>🍱 Maa Meals - Meal Tracker 🍱</h2>
+
+<div class="info">
+  <p><strong>Name:</strong> Ashmit Kumar Jena</p>
+  <p><strong>Student:</strong> CUTM</p>
+  <p><strong>Plan:</strong> Combo (Lunch + Dinner)</p>
+  <p><strong>Lunch Address:</strong> Centurion University of Technology and Management, Jatni</p>
+  <p><strong>Dinner Address:</strong> Vishnu Mandir, Jatni</p>
+  <p><strong>Start Date:</strong> 11 August 2025</p>
+</div>
+
+<div id="tableContainer"></div>
+
+<script>
+const customerId = "ASHMIT_KUMAR_JENA_11AUG";
+const startDate = new Date("2025-08-11");
+
+function generateTable() {
+  const tableContainer = document.getElementById('tableContainer');
+  let html = '<table><thead><tr><th>Date</th><th>Lunch</th><th>Dinner</th><th>Status</th></tr></thead><tbody>';
+
+  for (let i = 0; i < 30; i++) {
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate() + i);
+    const dateString = date.toLocaleDateString('en-IN');
+
+    const lunchKey = `${customerId}_lunch_${i}`;
+    const dinnerKey = `${customerId}_dinner_${i}`;
+    const lunchChecked = localStorage.getItem(lunchKey) === 'true';
+    const dinnerChecked = localStorage.getItem(dinnerKey) === 'true';
+    const status = (lunchChecked && dinnerChecked) ? 'Complete' : 'Incomplete';
+    const statusClass = (lunchChecked && dinnerChecked) ? 'complete' : 'incomplete';
+
+    html += `<tr>
+      <td>${dateString}</td>
+      <td><input type="checkbox" onchange="saveStatus(${i})" id="lunch_${i}" ${lunchChecked ? 'checked' : ''}></td>
+      <td><input type="checkbox" onchange="saveStatus(${i})" id="dinner_${i}" ${dinnerChecked ? 'checked' : ''}></td>
+      <td id="status_${i}" class="statusCell ${statusClass}">${status}</td>
+    </tr>`;
+  }
+
+  html += '</tbody></table>';
+  tableContainer.innerHTML = html;
+}
+
+function saveStatus(i) {
+  const lunch = document.getElementById(`lunch_${i}`).checked;
+  const dinner = document.getElementById(`dinner_${i}`).checked;
+
+  localStorage.setItem(`${customerId}_lunch_${i}`, lunch);
+  localStorage.setItem(`${customerId}_dinner_${i}`, dinner);
+
+  const statusCell = document.getElementById(`status_${i}`);
+  if (lunch && dinner) {
+    statusCell.textContent = 'Complete';
+    statusCell.className = 'statusCell complete';
+  } else {
+    statusCell.textContent = 'Incomplete';
+    statusCell.className = 'statusCell incomplete';
+  }
+}
+
+generateTable();
+</script>
+
+</body>
+</html>
